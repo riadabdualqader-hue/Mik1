@@ -36,8 +36,8 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Analyze project
-        run: flutter analyze || true
+      - name: Analyze lib only
+        run: flutter analyze lib
 
       - name: Build release APK
         run: flutter build apk --release
@@ -48,9 +48,3 @@ jobs:
           name: mikrotik-vouchers-apk
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
-
-      - name: Create GitHub Release on tag
-        if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: build/app/outputs/flutter-apk/app-release.apk
