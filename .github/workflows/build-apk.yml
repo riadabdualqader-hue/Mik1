@@ -1,4 +1,4 @@
-name:Build Flutter APK
+name: Build Flutter APK
 
 on:
   push:
@@ -47,4 +47,3 @@ jobs:
         with:
           name: mikrotik-vouchers-apk
           path: build/app/outputs/flutter-apk/app-release.apk
-          if-no-files-found: error
